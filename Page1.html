@@ -3,146 +3,178 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Главная страница</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Необычные животные</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css">
 </head>
-<body>
-
-    <div class="menu">
-        <a class="active" href="Page1.html">Главная</a>
-        <a href="#animals">Животные</a>
-        <a href="Page2.html">Красная панда</a>
-        <a href="list.html">Таблица</a>
-    </div>
-
-
-    <div class="header">
-        <h1>Необычные животные</h1>
-
-        <form class="search">
-            <input id="search" type="search"
-                   name="search" placeholder="Поиск по сайту"
-                   aria-label="Поиск по сайту">
-            <button type="button">Найти</button>
+<body class="bg-light text-dark">
+<header class="container-fluid px-3 px-lg-4 pt-3">
+    <nav class="navbar navbar-expand-lg p-0" aria-label="Основная навигация">
+        <div class="container-fluid p-0">
+            <button class="navbar-toggler mb-2" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Открыть или закрыть меню">
+                <span class="navbar-toggler-icon">
+</span>
+            </button>
+            <div class="collapse navbar-collapse" id="menu">
+                <div class="navbar-nav flex-lg-nowrap">
+                    <a class="nav-link active bg-success text-white rounded-top px-3 py-3" aria-current="page" href="Page1.html">Главная</a>
+                    <a class="nav-link px-3 py-3 text-success" href="#animals">Животные</a>
+                    <a class="nav-link px-3 py-3 text-success" href="Page2.html">Красная панда</a>
+                    <a class="nav-link px-3 py-3 text-success" href="list.html">Таблица</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <div class="bg-success text-white p-3 d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3">
+        <h1 class="h4 fw-bold mb-0">Необычные животные</h1>
+        <form class="d-flex gap-2" role="search">
+            <input class="form-control" id="search" type="search" placeholder="Поиск по сайту" aria-label="Поиск по сайту">
+            <button class="btn btn-light text-success" type="button">Найти</button>
         </form>
     </div>
+</header>
+<main class="container-fluid px-3 px-lg-5 my-3">
+    <div class="row g-2 mx-lg-4" aria-label="Галерея животных">
+<div class="col-12 col-lg-8">
+<a href="Page2.html" class="d-block">
+<img src="images/panda.jpg" alt="Красная панда" height="180" class="w-100 object-fit-cover d-block">
+</a>
+</div>
+<div class="col-12 col-lg-4">
+<a href="#okapi" class="d-block">
+<img src="images/Okapi.jpg" alt="Окапи" height="180" class="w-100 object-fit-cover d-block">
+</a>
+</div>
+<div class="col-12 col-lg-4">
+<a href="#pangolin" class="d-block">
+<img src="images/Pangolin.jpg" alt="Панголин" height="180" class="w-100 object-fit-cover d-block">
+</a>
+</div>
+<div class="col-12 col-lg-8">
+<a href="#fenek" class="d-block">
+<img src="images/Fenek.jpg" alt="Фенек" height="180" class="w-100 object-fit-cover d-block">
+</a>
+</div>
+</div>
+<div class="row g-3 mx-lg-5 mt-1" id="animals">
+<div class="col-12 col-xl-3">
+<article id="panda" class="bg-success-subtle rounded-5 p-3 d-flex flex-column gap-3 h-100">
+<div class="ratio ratio-16x9">
+<img src="images/panda2.jpg" alt="Красная панда" class="w-100 h-100 object-fit-cover rounded-4">
+</div>
+<h2 class="h5 text-success fw-bold text-center">Красная панда</h2>
+<p>Красная панда — небольшое млекопитающее с густой рыжей шерстью, светлой мордочкой и длинным пушистым хвостом с кольцами. Она обитает в горных лесах Азии и большую часть времени проводит среди деревьев.</p>
+<p>Основу питания красной панды составляет бамбук. Она также может поедать плоды, насекомых и другую пищу. Несмотря на принадлежность к отряду хищных, её рацион преимущественно растительный.</p>
+<p>Красная панда хорошо лазает по деревьям. Длинный хвост помогает ей сохранять равновесие, а во время отдыха в холодную погоду служит укрытием. Обычно эти животные живут поодиночке.</p>
+<div class="mt-auto ">
+<a href="Page2.html" class="link-success">Подробнее »</a>
+</div>
+</article>
+</div>
+<div class="col-12 col-xl-3 d-flex flex-column gap-3">
+<article id="okapi" class="bg-success-subtle rounded-5 p-3 d-flex flex-column gap-3 h-100">
+<h2 class="h5 text-success fw-bold text-center">Окапи</h2>
+<p>Окапи — необычный родственник жирафа. Его ноги покрыты полосами, напоминающими окраску зебры. Большие уши помогают улавливать звуки в густом лесу.</p>
+<p>Он обитает в тропических лесах Демократической Республики Конго и питается листьями, почками и молодыми побегами.</p>
+<div class="ratio ratio-16x9">
+<img src="images/Okapi2.jpg" alt="Окапи" class="w-100 h-100 object-fit-cover rounded-4">
+</div>
+<div class="mt-auto text-end">
+<a href="list.html" class="link-success">Подробнее »</a>
+</div>
+</article>
+<article id="pangolin" class="bg-success-subtle rounded-5 p-3 d-flex flex-column gap-3 h-100">
+<div class="ratio ratio-16x9">
+<img src="images/Pangolin.jpg" alt="Панголин" class="w-100 h-100 object-fit-cover rounded-4">
+</div>
+<h2 class="h5 text-success fw-bold text-center">Панголин</h2>
+<p>Тело панголина покрыто прочными чешуями из кератина. При опасности он сворачивается в клубок, защищая мягкое брюшко.</p>
+<p>Разные виды живут в Африке и Азии. Обычно панголины активны ночью.</p>
+<div class="mt-auto ">
+<a href="list.html" class="link-success">Подробнее »</a>
+</div>
+</article>
+</div>
+<div class="col-12 col-xl-6 d-flex flex-column gap-3">
+<article id="mangar" class="bg-success-subtle rounded-5 p-3 flex-fill">
+<div class="row g-3">
+<div class="col-12 col-xl-2">
+<h2 class="h5 text-success fw-bold">Ай-ай</h2>
+</div>
+<div class="col-12 col-xl-7 d-flex flex-column">
+<p>Мадагаскарская руконожка — ночной примат с большими ушами. Она простукивает древесину и извлекает личинок длинным тонким пальцем.</p>
+<div class="mt-auto text-end">
+<a class="btn btn-success btn-sm" href="list.html">Подробнее »</a>
+</div>
+</div>
+<div class="col-12 col-xl-3">
+<div class="ratio ratio-1x1">
+<img src="images/Mangar.jpg" alt="Ай-ай" class="w-100 h-100 object-fit-cover rounded-4">
+</div>
+</div>
+</div>
+</article>
+<article id="fenek" class="bg-success-subtle rounded-5 p-3 flex-fill">
+<div class="row g-3">
+<div class="col-12 col-xl-2">
+<h2 class="h5 text-success fw-bold">Фенек</h2>
+</div>
+<div class="col-12 col-xl-7 d-flex flex-column">
+<p>Фенек — маленькая пустынная лисица. Большие уши помогают слышать добычу и отдавать лишнее тепло. От дневной жары он прячется в норе.</p>
+<div class="mt-auto text-end">
+<a class="btn btn-success btn-sm" href="list.html">Подробнее »</a>
+</div>
+</div>
+<div class="col-12 col-xl-3">
+<div class="ratio ratio-1x1">
+<img src="images/Fenek.jpg" alt="Фенек" class="w-100 h-100 object-fit-cover rounded-4">
+</div>
+</div>
+</div>
+</article>
+<article id="world" class="bg-success-subtle rounded-5 p-3 flex-fill">
+<div class="row g-3">
+<div class="col-12 col-xl-3">
+<div class="ratio ratio-1x1">
+<img src="images/Okapi.jpg" alt="Среда обитания" class="w-100 h-100 object-fit-cover rounded-4">
+</div>
+</div>
+<div class="col-12 col-xl-2">
+<h2 class="h5 text-success fw-bold">Среда обитания</h2>
+</div>
+<div class="col-12 col-xl-7 d-flex flex-column">
+<p>Животные населяют леса, пустыни и горные склоны. Густая шерсть защищает от холода, а окраска помогает скрываться среди растений. В таблице можно сравнить их среды обитания.</p>
+<div class="mt-auto ">
+<a class="btn btn-success btn-sm" href="list.html">Подробнее »</a>
+</div>
+</div>
+</div>
+</article>
+<article id="food" class="bg-success-subtle rounded-5 p-3 flex-fill">
+<div class="row g-3">
+<div class="col-12 col-xl-3">
+<div class="ratio ratio-1x1">
+<img src="images/panda.jpg" alt="Питание" class="w-100 h-100 object-fit-cover rounded-4">
+</div>
+</div>
+<div class="col-12 col-xl-2">
+<h2 class="h5 text-success fw-bold">Питание</h2>
+</div>
+<div class="col-12 col-xl-7 d-flex flex-column">
+<p>Рацион животных различается: окапи ест листья и побеги, панголины — муравьёв и термитов. Основу питания красной панды составляет бамбук. Подробнее о ней — на отдельной странице.</p>
 
-    <div class="gallery">
-        <a class="photo wide" href="Page2.html">
-            <img src="images/panda.jpg" alt="Красная панда">
-        </a>
-
-        <a class="photo" href="#okapi">
-            <img src="images/Okapi.jpg" alt="Окапи">
-        </a>
-
-        <a class="photo" href="#pangolin">
-            <img src="images/Pangolin.jpg" alt="Панголин">
-        </a>
-
-        <a class="photo wide" href="#fenek">
-            <img src="images/Fenek.jpg" alt="Фенек">
-        </a>
-    </div>
-
-    <div class="content" id="animals">
-        <div class="card vertical" id="panda">
-            <div class="picture">
-            <img src="images/panda2.jpg" alt="Красная панда">
-            </div>
-            <h2>Красная панда</h2>
-            <div class="text">
-            <p>Красная панда — небольшое млекопитающее с густой рыжей шерстью, светлой мордочкой и длинным пушистым хвостом с кольцами. Она обитает в горных лесах Азии и большую часть времени проводит среди деревьев.</p>
-            <p>Основу питания красной панды составляет бамбук. Она также может поедать плоды, насекомых и другую пищу. Несмотря на принадлежность к отряду хищных, её рацион преимущественно растительный.</p>
-            <p>Красная панда хорошо лазает по деревьям. Длинный хвост помогает ей сохранять равновесие, а во время отдыха в холодную погоду служит укрытием. Обычно эти животные живут поодиночке.</p>
-            </div>
-            <p class="more">
-            <a href="Page2.html">Подробнее »</a>
-            </p>
-        </div>
-        <div class="card top" id="okapi">
-            <h2>Окапи</h2>
-            <div class="text">
-            <p>Окапи — необычный родственник жирафа. Его ноги покрыты полосами, напоминающими окраску зебры. Большие уши помогают улавливать звуки в густом лесу.</p>
-            <p>Он обитает в тропических лесах Демократической Республики Конго и питается листьями, почками и молодыми побегами.</p>
-            </div>
-            <div class="picture">
-            <img src="images/Okapi2.jpg" alt="Окапи">
-            </div>
-            <p class="more">
-            <a href="list.html">Подробнее »</a>
-            </p>
-        </div>
-        <div class="card vertical" id="pangolin">
-            <div class="picture">
-            <img src="images/Pangolin.jpg" alt="Панголин">
-            </div>
-            <h2>Панголин</h2>
-            <div class="text">
-            <p>Тело панголина покрыто прочными чешуями из кератина. При опасности он сворачивается в клубок, защищая мягкое брюшко.</p>
-            <p>Разные виды живут в Африке и Азии. Обычно панголины активны ночью.</p>
-            </div>
-            <p class="more">
-            <a href="list.html">Подробнее »</a>
-            </p>
-        </div>
-        <div class="card row" id="mangar">
-            <h2>Ай-ай</h2>
-            <div class="description">
-            <div class="text">
-            <p>Мадагаскарская руконожка — ночной примат с большими ушами. Она простукивает древесину и извлекает личинок длинным тонким пальцем.</p>
-            </div>
-            <p class="more">
-            <a href="list.html">Подробнее »</a>
-            </p>
-            </div>
-            <div class="picture">
-            <img src="images/Mangar.jpg" alt="Ай-ай">
-            </div>
-        </div>
-        <div class="card row" id="fenek">
-            <h2>Фенек</h2>
-            <div class="description">
-            <div class="text">
-            <p>Фенек — маленькая пустынная лисица. Большие уши помогают слышать добычу и отдавать лишнее тепло. От дневной жары он прячется в норе.</p>
-            </div>
-            <p class="more">
-            <a href="list.html">Подробнее »</a>
-            </p>
-            </div>
-            <div class="picture">
-            <img src="images/Fenek.jpg" alt="Фенек">
-            </div>
-        </div>
-        <div class="card reverse" id="world">
-            <div class="picture">
-            <img src="images/Okapi.jpg" alt="Среда обитания">
-            </div>
-            <h2>Среда обитания</h2>
-            <div class="description">
-            <div class="text">
-            <p>Животные населяют леса, пустыни и горные склоны. Густая шерсть защищает от холода, а окраска помогает скрываться среди растений. В таблице можно сравнить их среды обитания.</p>
-            </div>
-            <p class="more">
-            <a href="list.html">Подробнее »</a>
-            </p>
-            </div>
-        </div>
-        <div class="card reverse" id="food">
-            <div class="picture">
-            <img src="images/panda.jpg" alt="Питание">
-            </div>
-            <h2>Питание</h2>
-            <div class="description">
-            <div class="text">
-            <p>Рацион животных различается: окапи ест листья и побеги, панголины — муравьёв и термитов. Основу питания красной панды составляет бамбук. Подробнее о ней — на отдельной странице.</p>
-            </div>
-            <p class="more">
-            <a href="Page2.html">Подробнее »</a>
-            </p>
-            </div>
-        </div>
-    </div>
-    <footer><p>2026 · Разработчик: Бессонова Д.К.<br>Группа: Б9124-09.03.04 (4пп)</p></footer>
+<div class="mt-auto ">
+<a class="btn btn-success btn-sm" href="Page2.html">Подробнее »</a>
+</div>
+</div>
+</div>
+</article>
+</div>
+</div>
+</main>
+<footer class="bg-success text-white px-4 py-3 mt-4">
+<p class="mb-0">2026 · Разработчик: Бессонова Д.К.<br>Группа: Б9124-09.03.04 (4пп)</p>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js">
+</script>
 </body>
 </html>
