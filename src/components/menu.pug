@@ -1,0 +1,14 @@
+mixin menu(current)
+  -
+    const links = {
+      'Главная': 'Page1.html',
+      'Животные': 'Page1.html#animals',
+      'Красная панда': 'Page2.html',
+      'Таблица': 'list.html'
+    }
+  nav.menu(aria-label="Основная навигация")
+    each href, label in links
+      if href === current
+        a.menu__link.menu__link--active(href=href aria-current="page")= label
+      else
+        a.menu__link(href=href)= label

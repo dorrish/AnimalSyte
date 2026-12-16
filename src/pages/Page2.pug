@@ -1,0 +1,28 @@
+extends ../template.pug
+
+block variables
+  include ../data/panda.pug
+  - const title = panda.name
+  - const current = 'Page2.html'
+
+block content
+  article.profile
+    .profile__summary
+      img.profile__image(src='images/' + panda.image alt=panda.name)
+      ul.profile__list
+        each feature in panda.features
+          li= feature
+
+    .profile__text
+      each paragraphs, heading in panda.sections
+        h2.profile__title= heading
+        each paragraph in paragraphs
+          p.profile__paragraph= paragraph
+
+      details.profile__facts
+        summary.profile__toggle Интересные факты
+        ul.profile__list
+          each fact in panda.facts
+            li= fact
+
+      a.link(href="Page1.html#panda") Вернуться к описанию на главной странице

@@ -1,0 +1,58 @@
+@use 'base' as b;
+
+.profile {
+  @include b.center(85%);
+  max-width: 1120px;
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 2 * b.$space;
+
+  &__summary {
+    align-self: start;
+    background: b.$light;
+    border-radius: 20px;
+  }
+
+  &__image {
+    @include b.photo(auto);
+    border-radius: 20px 20px 0 0;
+  }
+
+  &__list {
+    margin: b.$space;
+    padding-left: 20px;
+  }
+
+  &__title {
+    @extend %heading;
+  }
+
+  &__paragraph {
+    margin: 6px 0 b.$space;
+  }
+
+  &__facts {
+    background: b.$light;
+    padding: b.$space;
+    border-radius: 12px;
+    margin-bottom: b.$space;
+  }
+
+  &__toggle {
+    cursor: pointer;
+    color: b.$green;
+    font-weight: bold;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+@media (max-width: b.$mobile) {
+  .profile {
+    width: 94%;
+    grid-template-columns: 1fr;
+    gap: b.$space;
+  }
+}

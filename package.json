@@ -1,10 +1,16 @@
 {
   "name": "AnimalSyte",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Необычные животные. Практическое задание 5",
+  "private": true,
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "pug src/pages --pretty --out . && sass src/styles/main.scss css/main.css --no-source-map"
   },
-  "private": true
+  "devDependencies": {
+    "pug-cli": "1.0.0-alpha6",
+    "sass": "^1.108.2"
+  },
+  "overrides": {
+    "pug": "^3.0.3"
+  }
 }
