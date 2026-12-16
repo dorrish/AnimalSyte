@@ -38,7 +38,6 @@
   }
 
   &__group {
-    min-width: 0;
     margin: 0;
     border: 1px solid #97ac91;
     border-radius: 8px;
@@ -47,7 +46,6 @@
   &__field {
     display: grid;
     gap: 4px;
-    min-width: 0;
   }
 
   &__input {

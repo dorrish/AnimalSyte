@@ -96,8 +96,8 @@
 .button:hover {
   background: #40754c;
 }
-.button--inactive {
-  opacity: 0.55;
+.button--inactive, .button--inactive:hover {
+  background: #637563;
   cursor: default;
 }
 
@@ -156,9 +156,6 @@
   gap: 16px;
   grid-template-columns: 1fr 1fr 2fr;
   grid-template-areas: "panda okapi mangar" "panda okapi fenek" "panda pangolin world" "panda pangolin food";
-}
-.collection__item {
-  min-width: 0;
 }
 .collection__item--panda {
   grid-area: panda;
@@ -279,8 +276,6 @@
 .profile__image {
   display: block;
   width: 100%;
-  height: auto;
-  object-fit: cover;
 }
 .profile__image:hover {
   opacity: 0.8;
@@ -350,7 +345,6 @@
   padding: 0 16px 16px;
 }
 .settings__group {
-  min-width: 0;
   margin: 0;
   border: 1px solid #97ac91;
   border-radius: 8px;
@@ -358,7 +352,6 @@
 .settings__field {
   display: grid;
   gap: 4px;
-  min-width: 0;
 }
 .settings__input {
   min-width: 0;

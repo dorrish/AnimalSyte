@@ -12,8 +12,11 @@ $mobile: 760px;
 @mixin photo($height) {
   display: block;
   width: 100%;
-  height: $height;
-  object-fit: cover;
+
+  @if $height != auto {
+    height: $height;
+    object-fit: cover;
+  }
 
   &:hover {
     opacity: 0.8;
@@ -129,8 +132,8 @@ $mobile: 760px;
     background: #40754c;
   }
 
-  &--inactive {
-    opacity: 0.55;
+  &--inactive, &--inactive:hover {
+    background: #637563;
     cursor: default;
   }
 }

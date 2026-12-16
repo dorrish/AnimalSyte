@@ -58,10 +58,6 @@
     "panda pangolin world"
     "panda pangolin food";
 
-  &__item {
-    min-width: 0;
-  }
-
   @each $name in panda, okapi, pangolin, mangar, fenek, world, food {
     &__item--#{$name} {
       grid-area: $name;
