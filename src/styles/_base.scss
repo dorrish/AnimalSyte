@@ -113,3 +113,24 @@ $mobile: 760px;
     align-items: stretch;
   }
 }
+
+.button {
+  display: inline-block;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 6px;
+  background: $green;
+  color: white;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:hover {
+    background: #40754c;
+  }
+
+  &--inactive {
+    opacity: 0.55;
+    cursor: default;
+  }
+}

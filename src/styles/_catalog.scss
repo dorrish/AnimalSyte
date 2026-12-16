@@ -1,0 +1,101 @@
+@use 'base' as b;
+
+.catalog {
+  @include b.center(94%);
+
+  &__scroll {
+    overflow: auto;
+  }
+}
+
+.settings {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: b.$space;
+  align-items: start;
+  margin-bottom: b.$space;
+
+  &__panel {
+    background: b.$light;
+    border-radius: 12px;
+  }
+
+  &__title {
+    @extend %heading;
+    padding: 12px b.$space;
+    font-weight: bold;
+    cursor: pointer;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  &__form {
+    display: grid;
+    gap: 12px;
+    padding: 0 b.$space b.$space;
+  }
+
+  &__group {
+    min-width: 0;
+    margin: 0;
+    border: 1px solid #97ac91;
+    border-radius: 8px;
+  }
+
+  &__field {
+    display: grid;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  &__input {
+    min-width: 0;
+    padding: 6px;
+    font-size: 16px;
+  }
+
+  &__option, &__actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &__range {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+}
+
+.animals {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+
+  &__heading, &__cell {
+    padding: 10px 12px;
+  }
+
+  &__heading {
+    background: b.$green;
+    color: white;
+  }
+
+  &__row {
+    &:nth-child(even) {
+      background: b.$light;
+    }
+
+    &:hover, &:target {
+      background: #f6e1b7;
+    }
+  }
+}
+
+@media (max-width: 1024px) {
+  .settings {
+    grid-template-columns: 1fr;
+  }
+}

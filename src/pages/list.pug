@@ -1,0 +1,40 @@
+extends ../template.pug
+
+block variables
+  include ../components/controls.pug
+  include ../data/animals.pug
+  - const title = 'Список необычных животных'
+  - const current = 'list.html'
+  -
+    const columns = {
+      name: 'Название',
+      group: 'Группа',
+      diet: 'Тип питания',
+      habitat: 'Среда обитания',
+      life: 'Продолжительность жизни, лет',
+      population: 'Условная численность, особей'
+    }
+
+block content
+  .catalog
+    include ../components/settings.pug
+
+    .catalog__scroll
+      table.animals#animals
+        thead
+          tr
+            th.animals__heading(scope="col") №
+            each heading in columns
+              th.animals__heading(scope="col")= heading
+        tbody
+          - let number = 1
+          each animal, name in animals
+            tr.animals__row(id=animal.id)
+              td.animals__cell= number
+              th.animals__cell(scope="row")= name
+              td.animals__cell= animal.group
+              td.animals__cell= animal.diet
+              td.animals__cell= animal.habitat
+              td.animals__cell= animal.life
+              td.animals__cell= animal.population
+            - number++

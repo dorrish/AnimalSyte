@@ -1,0 +1,26 @@
+mixin option(id, type, name, value, text, selected = false)
+  label.settings__option
+    input(id=id type=type name=name value=value checked=selected)
+    | #{text}
+
+mixin choice(id, name, title, items)
+  label.settings__field
+    | #{title}
+    select.settings__input(id=id name=name)
+      option(value="") Все
+      each item in items
+        option= item
+
+mixin range(id, name, title, min)
+  fieldset.settings__group
+    legend= title
+    .settings__range
+      label.settings__field От
+        input.settings__input(type="number" id=id + '1' name=name + '_min' min=min)
+      label.settings__field До
+        input.settings__input(type="number" id=id + '2' name=name + '_max' min=min)
+
+mixin actions(id, title)
+  .settings__actions
+    input.button.button--inactive(type="button" id=id value=title disabled)
+    input.button(type="reset" id=id + 'Reset' value="Сбросить")

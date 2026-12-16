@@ -1,623 +1,636 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head>
+  <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Список необычных животных</title>
-</head>
-<body>
-  <p>
-    <a href="Page1.html">Необычные животные</a>
-    <br><a href="list.html"><b>Список необычных животных</b></a>
-  </p>
-  <hr>
-  <details open>
-    <summary>График</summary>
-    <form>
-      <p><b>Значение по оси OX</b></p>
-
-      <p>
-        <label>
-          <input id="group" type="radio" name="axis_x" value="group" checked>Группа животных
-        </label><br>
-
-        <label>
-          <input id="diet" type="radio" name="axis_x" value="diet">Тип питания
-        </label><br>
-
-        <label>
-          <input id="habitat" type="radio" name="axis_x" value="habitat">Среда обитания
-        </label>
-      </p>
-      <p><b>Значение по оси OY</b></p>
-      <p>
-        <label>
-          <input id="count" type="checkbox" name="count" value="yes" checked>Количество животных в таблице
-        </label>
-      </p>
-      <p>
-        <label><input id="maxlife" type="checkbox" name="lifespan_maximum" value="yes">Максимальная продолжительность жизни</label><br>
-        <label><input id="minlife" type="checkbox" name="lifespan_minimum" value="yes">Минимальная продолжительность жизни</label><br>
-        <label><input id="total" type="checkbox" name="population_sum" value="yes">Средняя продолжительность жизни</label>
-      </p>
-      <input id="graph" type="button" value="Построить">
-    </form>
-    <p>Здесь будет график</p>
-  </details> 
-  <details open>
-    <summary>Фильтр</summary>
-  <form>
-    <p>
-      <label>
-        Название:<input id="animal" type="text" name="name">
-      </label>
-    </p>
-    <p>
-      <label>
-        Группа:
-        <select name="group">
-          <option value="">Все</option>
-          <option value="Земноводные">Земноводные</option>
-          <option value="Млекопитающие">Млекопитающие</option>
-          <option value="Пресмыкающиеся">Пресмыкающиеся</option>
-          <option value="Птицы">Птицы</option>
-        </select>
-      </label>
-    </p>
-    <p>
-      <label>
-        Тип питания:
-        <select name="diet">
-          <option value="">Все</option>
-          <option value="Всеядное">Всеядное</option>
-          <option value="Плотоядное">Плотоядное</option>
-          <option value="Растительноядное">Растительноядное</option>
-        </select>
-      </label>
-    </p>
-  <p>
-    <label>
-      <p>
-        <label for="place">Среда обитания:</label>
-        <input id="place" type="text" name="habitat">
-      </p>
-    </label>
-  </p>
-    <p>
-      Продолжительность жизни:
-      <label>от<input id="life1" type="number" name="lifespan_min" min="1" max="100"></label>
-      <label>до<input id="life2" type="number" name="lifespan_max" min="1" max="100"></label>лет
-    </p>
-
-    <p>
-      Условная численность:
-      <label>от<input id="number1" type="number" name="population_min" min="0" max="100000"></label>
-      <label>до<input id="number2" type="number" name="population_max" min="0" max="100000"></label>особей
-    </p>
-    <input id="find" type="button" value="Найти">
-    <input id="reset1" type="reset" value="Сбросить">
-  </form>
-  </details>
-
-  <details open>
-    <summary>Сортировка</summary>
-    <form>
-      <p>
-        <label>Первый уровень:
-          <select id= "sort_1" name="sort_1">
-            <option value="">Нет</option>
-            <option value="name">Название</option>
-            <option value="group">Группа</option>
-            <option value="diet">Тип питания</option>
-            <option value="habitat">Среда обитания</option>
-            <option value="lifespan">Продолжительность жизни</option>
-            <option value="population">Условная численность</option>
-          </select>
-        </label>
-
-        <label>По убыванию?<input id="down1" type="checkbox" name="descending_1" value="yes"></label>
-      </p>
-
-      <p>
-        <label>Второй уровень:
-          <select id="sort_2" name="sort_2">
-            <option value="">Нет</option>
-            <option value="name">Название</option>
-            <option value="group">Группа</option>
-            <option value="diet">Тип питания</option>
-            <option value="habitat">Среда обитания</option>
-            <option value="lifespan">Продолжительность жизни</option>
-            <option value="population">Условная численность</option>
-          </select>
-        </label>
-
-        <label>По убыванию?<input id="down2" type="checkbox" name="descending_2" value="yes"></label>
-      </p>
-
-      <p>
-        <label>Третий уровень:
-          <select id="sort_3" name="sort_3">
-            <option value="">Нет</option>
-            <option value="name">Название</option>
-            <option value="group">Группа</option>
-            <option value="diet">Тип питания</option>
-            <option value="habitat">Среда обитания</option>
-            <option value="lifespan">Продолжительность жизни</option>
-            <option value="population">Условная численность</option>
-          </select>
-        </label>
-
-        <label>По убыванию?<input id="down3" type="checkbox" name="descending_3" value="yes"></label>
-      </p>
-
-      <input id="sort" type="button" value="Сортировать">
-      <input id="reset2" type="reset" value="Сбросить">
-    </form>
-  </details>
-  <table border="1" cellspacing="0" cellpadding="5">
-    <thead>
-    <tr>
-      <th>№</th>
-      <th>Название</th>
-      <th>Группа</th>
-      <th>Тип питания</th>
-      <th>Среда обитания</th>
-      <th>Продолжительность жизни, лет</th>
-      <th>Условная численность, особей</th>
-    </tr>
-    </thead>
-    <tbody>
-    <tr>
-      <td>1</td>
-      <td>Красная панда</td>
-      <td>Млекопитающие</td>
-      <td>Растительноядное</td>
-      <td>Горные леса</td>
-      <td>19</td>
-      <td>10000</td>
-    </tr>
-    <tr>
-      <td>2</td>
-      <td>Окапи</td>
-      <td>Млекопитающие</td>
-      <td>Растительноядное</td>
-      <td>Тропические леса</td>
-      <td>34</td>
-      <td>15000</td>
-    </tr>
-    <tr>
-      <td>3</td>
-      <td>Яванский панголин</td>
-      <td>Млекопитающие</td>
-      <td>Плотоядное</td>
-      <td>Тропические леса</td>
-      <td>20</td>
-      <td>50000</td>
-    </tr>
-    <tr>
-      <td>4</td>
-      <td>Мадагаскарская руконожка</td>
-      <td>Млекопитающие</td>
-      <td>Всеядное</td>
-      <td>Тропические леса</td>
-      <td>32</td>
-      <td>8000</td>
-    </tr>
-    <tr>
-      <td>5</td>
-      <td>Фенек</td>
-      <td>Млекопитающие</td>
-      <td>Всеядное</td>
-      <td>Пустыни</td>
-      <td>16</td>
-      <td>120000</td>
-    </tr>
-    <tr>
-      <td>6</td>
-      <td>Большая панда</td>
-      <td>Млекопитающие</td>
-      <td>Растительноядное</td>
-      <td>Горные леса</td>
-      <td>37</td>
-      <td>2000</td>
-    </tr>
-    <tr>
-      <td>7</td>
-      <td>Коала</td>
-      <td>Млекопитающие</td>
-      <td>Растительноядное</td>
-      <td>Эвкалиптовые леса</td>
-      <td>22</td>
-      <td>80000</td>
-    </tr>
-    <tr>
-      <td>8</td>
-      <td>Утконос</td>
-      <td>Млекопитающие</td>
-      <td>Плотоядное</td>
-      <td>Пресные водоёмы</td>
-      <td>23</td>
-      <td>60000</td>
-    </tr>
-    <tr>
-      <td>9</td>
-      <td>Австралийская ехидна</td>
-      <td>Млекопитающие</td>
-      <td>Плотоядное</td>
-      <td>Леса и открытые территории</td>
-      <td>50</td>
-      <td>200000</td>
-    </tr>
-    <tr>
-      <td>10</td>
-      <td>Капибара</td>
-      <td>Млекопитающие</td>
-      <td>Растительноядное</td>
-      <td>Берега водоёмов</td>
-      <td>15</td>
-      <td>500000</td>
-    </tr>
-    <tr>
-      <td>11</td>
-      <td>Обыкновенный вомбат</td>
-      <td>Млекопитающие</td>
-      <td>Растительноядное</td>
-      <td>Леса и луга</td>
-      <td>30</td>
-      <td>150000</td>
-    </tr>
-    <tr>
-      <td>12</td>
-      <td>Квокка</td>
-      <td>Млекопитающие</td>
-      <td>Растительноядное</td>
-      <td>Кустарниковые заросли</td>
-      <td>14</td>
-      <td>12000</td>
-    </tr>
-    <tr>
-      <td>13</td>
-      <td>Большой рыжий кенгуру</td>
-      <td>Млекопитающие</td>
-      <td>Растительноядное</td>
-      <td>Засушливые равнины</td>
-      <td>25</td>
-      <td>1000000</td>
-    </tr>
-    <tr>
-      <td>14</td>
-      <td>Гигантский муравьед</td>
-      <td>Млекопитающие</td>
-      <td>Плотоядное</td>
-      <td>Саванны и леса</td>
-      <td>31</td>
-      <td>30000</td>
-    </tr>
-    <tr>
-      <td>15</td>
-      <td>Девятипоясный броненосец</td>
-      <td>Млекопитающие</td>
-      <td>Всеядное</td>
-      <td>Леса и открытые территории</td>
-      <td>22</td>
-      <td>750000</td>
-    </tr>
-    <tr>
-      <td>16</td>
-      <td>Обыкновенный ленивец</td>
-      <td>Млекопитающие</td>
-      <td>Растительноядное</td>
-      <td>Тропические леса</td>
-      <td>30</td>
-      <td>100000</td>
-    </tr>
-    <tr>
-      <td>17</td>
-      <td>Кошачий лемур</td>
-      <td>Млекопитающие</td>
-      <td>Всеядное</td>
-      <td>Сухие леса</td>
-      <td>37</td>
-      <td>5000</td>
-    </tr>
-    <tr>
-      <td>18</td>
-      <td>Носач</td>
-      <td>Млекопитающие</td>
-      <td>Растительноядное</td>
-      <td>Прибрежные леса</td>
-      <td>25</td>
-      <td>20000</td>
-    </tr>
-    <tr>
-      <td>19</td>
-      <td>Императорский тамарин</td>
-      <td>Млекопитающие</td>
-      <td>Всеядное</td>
-      <td>Тропические леса</td>
-      <td>24</td>
-      <td>25000</td>
-    </tr>
-    <tr>
-      <td>20</td>
-      <td>Мандрил</td>
-      <td>Млекопитающие</td>
-      <td>Всеядное</td>
-      <td>Тропические леса</td>
-      <td>40</td>
-      <td>45000</td>
-    </tr>
-    <tr>
-      <td>21</td>
-      <td>Сурикат</td>
-      <td>Млекопитающие</td>
-      <td>Плотоядное</td>
-      <td>Пустыни и полупустыни</td>
-      <td>21</td>
-      <td>300000</td>
-    </tr>
-    <tr>
-      <td>22</td>
-      <td>Бинтуронг</td>
-      <td>Млекопитающие</td>
-      <td>Всеядное</td>
-      <td>Тропические леса</td>
-      <td>27</td>
-      <td>35000</td>
-    </tr>
-    <tr>
-      <td>23</td>
-      <td>Снежный барс</td>
-      <td>Млекопитающие</td>
-      <td>Плотоядное</td>
-      <td>Горы</td>
-      <td>21</td>
-      <td>7000</td>
-    </tr>
-    <tr>
-      <td>24</td>
-      <td>Манул</td>
-      <td>Млекопитающие</td>
-      <td>Плотоядное</td>
-      <td>Степи и каменистые склоны</td>
-      <td>16</td>
-      <td>58000</td>
-    </tr>
-    <tr>
-      <td>25</td>
-      <td>Каракал</td>
-      <td>Млекопитающие</td>
-      <td>Плотоядное</td>
-      <td>Саванны и полупустыни</td>
-      <td>20</td>
-      <td>90000</td>
-    </tr>
-    <tr>
-      <td>26</td>
-      <td>Сервал</td>
-      <td>Млекопитающие</td>
-      <td>Плотоядное</td>
-      <td>Саванны</td>
-      <td>22</td>
-      <td>110000</td>
-    </tr>
-    <tr>
-      <td>27</td>
-      <td>Гиеновидная собака</td>
-      <td>Млекопитающие</td>
-      <td>Плотоядное</td>
-      <td>Саванны</td>
-      <td>17</td>
-      <td>6500</td>
-    </tr>
-    <tr>
-      <td>28</td>
-      <td>Гривистый волк</td>
-      <td>Млекопитающие</td>
-      <td>Всеядное</td>
-      <td>Луга и кустарниковые заросли</td>
-      <td>17</td>
-      <td>23000</td>
-    </tr>
-    <tr>
-      <td>29</td>
-      <td>Тасманийский дьявол</td>
-      <td>Млекопитающие</td>
-      <td>Плотоядное</td>
-      <td>Леса и кустарниковые заросли</td>
-      <td>13</td>
-      <td>25000</td>
-    </tr>
-    <tr>
-      <td>30</td>
-      <td>Малайский тапир</td>
-      <td>Млекопитающие</td>
-      <td>Растительноядное</td>
-      <td>Тропические леса</td>
-      <td>37</td>
-      <td>3000</td>
-    </tr>
-    <tr>
-      <td>31</td>
-      <td>Сайгак</td>
-      <td>Млекопитающие</td>
-      <td>Растительноядное</td>
-      <td>Степи и полупустыни</td>
-      <td>12</td>
-      <td>800000</td>
-    </tr>
-    <tr>
-      <td>32</td>
-      <td>Овцебык</td>
-      <td>Млекопитающие</td>
-      <td>Растительноядное</td>
-      <td>Тундра</td>
-      <td>27</td>
-      <td>140000</td>
-    </tr>
-    <tr>
-      <td>33</td>
-      <td>Нарвал</td>
-      <td>Млекопитающие</td>
-      <td>Плотоядное</td>
-      <td>Арктические моря</td>
-      <td>50</td>
-      <td>90000</td>
-    </tr>
-    <tr>
-      <td>34</td>
-      <td>Белуха</td>
-      <td>Млекопитающие</td>
-      <td>Плотоядное</td>
-      <td>Арктические моря</td>
-      <td>40</td>
-      <td>160000</td>
-    </tr>
-    <tr>
-      <td>35</td>
-      <td>Калан</td>
-      <td>Млекопитающие</td>
-      <td>Плотоядное</td>
-      <td>Прибрежные морские воды</td>
-      <td>27</td>
-      <td>130000</td>
-    </tr>
-    <tr>
-      <td>36</td>
-      <td>Китоглав</td>
-      <td>Птицы</td>
-      <td>Плотоядное</td>
-      <td>Пресноводные болота</td>
-      <td>36</td>
-      <td>6000</td>
-    </tr>
-    <tr>
-      <td>37</td>
-      <td>Большой тукан</td>
-      <td>Птицы</td>
-      <td>Всеядное</td>
-      <td>Леса и редколесья</td>
-      <td>16</td>
-      <td>200000</td>
-    </tr>
-    <tr>
-      <td>38</td>
-      <td>Какапо</td>
-      <td>Птицы</td>
-      <td>Растительноядное</td>
-      <td>Леса</td>
-      <td>60</td>
-      <td>250</td>
-    </tr>
-    <tr>
-      <td>39</td>
-      <td>Птица-секретарь</td>
-      <td>Птицы</td>
-      <td>Плотоядное</td>
-      <td>Саванны</td>
-      <td>19</td>
-      <td>45000</td>
-    </tr>
-    <tr>
-      <td>40</td>
-      <td>Императорский пингвин</td>
-      <td>Птицы</td>
-      <td>Плотоядное</td>
-      <td>Антарктические моря и льды</td>
-      <td>34</td>
-      <td>500000</td>
-    </tr>
-    <tr>
-      <td>41</td>
-      <td>Шлемоносный казуар</td>
-      <td>Птицы</td>
-      <td>Всеядное</td>
-      <td>Тропические леса</td>
-      <td>30</td>
-      <td>20000</td>
-    </tr>
-    <tr>
-      <td>42</td>
-      <td>Обыкновенный павлин</td>
-      <td>Птицы</td>
-      <td>Всеядное</td>
-      <td>Леса и кустарниковые заросли</td>
-      <td>23</td>
-      <td>700000</td>
-    </tr>
-    <tr>
-      <td>43</td>
-      <td>Комодский варан</td>
-      <td>Пресмыкающиеся</td>
-      <td>Плотоядное</td>
-      <td>Саванны и сухие леса</td>
-      <td>62</td>
-      <td>3500</td>
-    </tr>
-    <tr>
-      <td>44</td>
-      <td>Зелёная игуана</td>
-      <td>Пресмыкающиеся</td>
-      <td>Растительноядное</td>
-      <td>Тропические леса</td>
-      <td>20</td>
-      <td>900000</td>
-    </tr>
-    <tr>
-      <td>45</td>
-      <td>Морская игуана</td>
-      <td>Пресмыкающиеся</td>
-      <td>Растительноядное</td>
-      <td>Морские побережья</td>
-      <td>6</td>
-      <td>180000</td>
-    </tr>
-    <tr>
-      <td>46</td>
-      <td>Молох</td>
-      <td>Пресмыкающиеся</td>
-      <td>Плотоядное</td>
-      <td>Пустыни</td>
-      <td>20</td>
-      <td>100000</td>
-    </tr>
-    <tr>
-      <td>47</td>
-      <td>Галапагосская слоновая черепаха</td>
-      <td>Пресмыкающиеся</td>
-      <td>Растительноядное</td>
-      <td>Луга и кустарниковые заросли</td>
-      <td>177</td>
-      <td>25000</td>
-    </tr>
-    <tr>
-      <td>48</td>
-      <td>Гавиал</td>
-      <td>Пресмыкающиеся</td>
-      <td>Плотоядное</td>
-      <td>Реки</td>
-      <td>59</td>
-      <td>1500</td>
-    </tr>
-    <tr>
-      <td>49</td>
-      <td>Японская исполинская саламандра</td>
-      <td>Земноводные</td>
-      <td>Плотоядное</td>
-      <td>Горные реки</td>
-      <td>55</td>
-      <td>50000</td>
-    </tr>
-    <tr>
-      <td>50</td>
-      <td>Суринамская пипа</td>
-      <td>Земноводные</td>
-      <td>Плотоядное</td>
-      <td>Пресные водоёмы</td>
-      <td>8</td>
-      <td>250000</td>
-    </tr>
-    </tbody>
-  </table>
-  <hr>
-</body>
+    <link rel="stylesheet" href="css/main.css">
+  </head>
+  <body class="page">
+    <header class="header">
+      <nav class="menu" aria-label="Основная навигация"><a class="menu__link" href="Page1.html">Главная</a><a class="menu__link" href="Page1.html#animals">Животные</a><a class="menu__link" href="Page2.html">Красная панда</a><a class="menu__link menu__link--active" href="list.html" aria-current="page">Таблица</a>
+      </nav>
+      <div class="header__bar">
+        <h1 class="header__title">Список необычных животных</h1>
+      </div>
+    </header>
+    <main>
+      <div class="catalog">
+        <div class="settings">
+          <details class="settings__panel">
+            <summary class="settings__title">График</summary>
+            <form class="settings__form">
+              <fieldset class="settings__group">
+                <legend>Ось OX</legend>
+                <label class="settings__option">
+                  <input id="group" type="radio" name="axis_x" value="group" checked>Группа животных
+                </label>
+                <label class="settings__option">
+                  <input id="diet" type="radio" name="axis_x" value="diet">Тип питания
+                </label>
+                <label class="settings__option">
+                  <input id="habitat" type="radio" name="axis_x" value="habitat">Среда обитания
+                </label>
+              </fieldset>
+              <fieldset class="settings__group">
+                <legend>Ось OY</legend>
+                <label class="settings__option">
+                  <input id="count" type="checkbox" name="count" value="yes" checked>Количество видов
+                </label>
+                <label class="settings__option">
+                  <input id="maxlife" type="checkbox" name="lifespan_maximum" value="yes">Максимальная продолжительность жизни
+                </label>
+                <label class="settings__option">
+                  <input id="minlife" type="checkbox" name="lifespan_minimum" value="yes">Минимальная продолжительность жизни
+                </label>
+                <label class="settings__option">
+                  <input id="average" type="checkbox" name="lifespan_average" value="yes">Средняя продолжительность жизни
+                </label>
+              </fieldset>
+              <div class="settings__actions">
+                <input class="button button--inactive" type="button" id="graph" value="Построить" disabled>
+                <input class="button" type="reset" id="graphReset" value="Сбросить">
+              </div>
+            </form>
+          </details>
+          <details class="settings__panel">
+            <summary class="settings__title">Фильтр</summary>
+            <form class="settings__form">
+              <label class="settings__field">Название
+                <input class="settings__input" id="animal" type="text" name="name" placeholder="Например, панда">
+              </label>
+              <label class="settings__field">Группа
+                <select class="settings__input" id="animalGroup" name="group">
+                  <option value="">Все</option>
+                  <option>Земноводные</option>
+                  <option>Млекопитающие</option>
+                  <option>Пресмыкающиеся</option>
+                  <option>Птицы</option>
+                </select>
+              </label>
+              <label class="settings__field">Тип питания
+                <select class="settings__input" id="animalDiet" name="diet">
+                  <option value="">Все</option>
+                  <option>Всеядное</option>
+                  <option>Плотоядное</option>
+                  <option>Растительноядное</option>
+                </select>
+              </label>
+              <label class="settings__field">Среда обитания
+                <input class="settings__input" id="place" type="text" name="habitat" placeholder="Например, леса">
+              </label>
+              <fieldset class="settings__group">
+                <legend>Продолжительность жизни, лет</legend>
+                <div class="settings__range">
+                  <label class="settings__field">От
+                    <input class="settings__input" type="number" id="life1" name="lifespan_min" min="1">
+                  </label>
+                  <label class="settings__field">До
+                    <input class="settings__input" type="number" id="life2" name="lifespan_max" min="1">
+                  </label>
+                </div>
+              </fieldset>
+              <fieldset class="settings__group">
+                <legend>Условная численность, особей</legend>
+                <div class="settings__range">
+                  <label class="settings__field">От
+                    <input class="settings__input" type="number" id="number1" name="population_min" min="0">
+                  </label>
+                  <label class="settings__field">До
+                    <input class="settings__input" type="number" id="number2" name="population_max" min="0">
+                  </label>
+                </div>
+              </fieldset>
+              <div class="settings__actions">
+                <input class="button button--inactive" type="button" id="find" value="Найти" disabled>
+                <input class="button" type="reset" id="findReset" value="Сбросить">
+              </div>
+            </form>
+          </details>
+          <details class="settings__panel">
+            <summary class="settings__title">Сортировка</summary>
+            <form class="settings__form">
+              <label class="settings__field">Первый уровень
+                <select class="settings__input" id="sort1" name="sort_1">
+                  <option value="">Нет</option>
+                  <option value="name">Название</option>
+                  <option value="group">Группа</option>
+                  <option value="diet">Тип питания</option>
+                  <option value="habitat">Среда обитания</option>
+                  <option value="life">Продолжительность жизни, лет</option>
+                  <option value="population">Условная численность, особей</option>
+                </select>
+              </label>
+              <label class="settings__option">
+                <input id="down1" type="checkbox" name="descending_1" value="yes">По убыванию
+              </label>
+              <label class="settings__field">Второй уровень
+                <select class="settings__input" id="sort2" name="sort_2">
+                  <option value="">Нет</option>
+                  <option value="name">Название</option>
+                  <option value="group">Группа</option>
+                  <option value="diet">Тип питания</option>
+                  <option value="habitat">Среда обитания</option>
+                  <option value="life">Продолжительность жизни, лет</option>
+                  <option value="population">Условная численность, особей</option>
+                </select>
+              </label>
+              <label class="settings__option">
+                <input id="down2" type="checkbox" name="descending_2" value="yes">По убыванию
+              </label>
+              <label class="settings__field">Третий уровень
+                <select class="settings__input" id="sort3" name="sort_3">
+                  <option value="">Нет</option>
+                  <option value="name">Название</option>
+                  <option value="group">Группа</option>
+                  <option value="diet">Тип питания</option>
+                  <option value="habitat">Среда обитания</option>
+                  <option value="life">Продолжительность жизни, лет</option>
+                  <option value="population">Условная численность, особей</option>
+                </select>
+              </label>
+              <label class="settings__option">
+                <input id="down3" type="checkbox" name="descending_3" value="yes">По убыванию
+              </label>
+              <div class="settings__actions">
+                <input class="button button--inactive" type="button" id="sort" value="Сортировать" disabled>
+                <input class="button" type="reset" id="sortReset" value="Сбросить">
+              </div>
+            </form>
+          </details>
+        </div>
+        <div class="catalog__scroll">
+          <table class="animals" id="animals">
+            <thead>
+              <tr>
+                <th class="animals__heading" scope="col">№</th>
+                <th class="animals__heading" scope="col">Название</th>
+                <th class="animals__heading" scope="col">Группа</th>
+                <th class="animals__heading" scope="col">Тип питания</th>
+                <th class="animals__heading" scope="col">Среда обитания</th>
+                <th class="animals__heading" scope="col">Продолжительность жизни, лет</th>
+                <th class="animals__heading" scope="col">Условная численность, особей</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="animals__row" id="panda">
+                <td class="animals__cell">1</td>
+                <th class="animals__cell" scope="row">Красная панда</th>
+                <td class="animals__cell">Млекопитающие</td>
+                <td class="animals__cell">Растительноядное</td>
+                <td class="animals__cell">Горные леса</td>
+                <td class="animals__cell">19</td>
+                <td class="animals__cell">10000</td>
+              </tr>
+              <tr class="animals__row" id="okapi">
+                <td class="animals__cell">2</td>
+                <th class="animals__cell" scope="row">Окапи</th>
+                <td class="animals__cell">Млекопитающие</td>
+                <td class="animals__cell">Растительноядное</td>
+                <td class="animals__cell">Тропические леса</td>
+                <td class="animals__cell">34</td>
+                <td class="animals__cell">15000</td>
+              </tr>
+              <tr class="animals__row" id="pangolin">
+                <td class="animals__cell">3</td>
+                <th class="animals__cell" scope="row">Яванский панголин</th>
+                <td class="animals__cell">Млекопитающие</td>
+                <td class="animals__cell">Плотоядное</td>
+                <td class="animals__cell">Тропические леса</td>
+                <td class="animals__cell">20</td>
+                <td class="animals__cell">50000</td>
+              </tr>
+              <tr class="animals__row" id="mangar">
+                <td class="animals__cell">4</td>
+                <th class="animals__cell" scope="row">Мадагаскарская руконожка</th>
+                <td class="animals__cell">Млекопитающие</td>
+                <td class="animals__cell">Всеядное</td>
+                <td class="animals__cell">Тропические леса</td>
+                <td class="animals__cell">32</td>
+                <td class="animals__cell">8000</td>
+              </tr>
+              <tr class="animals__row" id="fenek">
+                <td class="animals__cell">5</td>
+                <th class="animals__cell" scope="row">Фенек</th>
+                <td class="animals__cell">Млекопитающие</td>
+                <td class="animals__cell">Всеядное</td>
+                <td class="animals__cell">Пустыни</td>
+                <td class="animals__cell">16</td>
+                <td class="animals__cell">120000</td>
+              </tr>
+              <tr class="animals__row">
+                <td class="animals__cell">6</td>
+                <th class="animals__cell" scope="row">Большая панда</th>
+                <td class="animals__cell">Млекопитающие</td>
+                <td class="animals__cell">Растительноядное</td>
+                <td class="animals__cell">Горные леса</td>
+                <td class="animals__cell">37</td>
+                <td class="animals__cell">2000</td>
+              </tr>
+              <tr class="animals__row">
+                <td class="animals__cell">7</td>
+                <th class="animals__cell" scope="row">Коала</th>
+                <td class="animals__cell">Млекопитающие</td>
+                <td class="animals__cell">Растительноядное</td>
+                <td class="animals__cell">Эвкалиптовые леса</td>
+                <td class="animals__cell">22</td>
+                <td class="animals__cell">80000</td>
+              </tr>
+              <tr class="animals__row">
+                <td class="animals__cell">8</td>
+                <th class="animals__cell" scope="row">Утконос</th>
+                <td class="animals__cell">Млекопитающие</td>
+                <td class="animals__cell">Плотоядное</td>
+                <td class="animals__cell">Пресные водоёмы</td>
+                <td class="animals__cell">23</td>
+                <td class="animals__cell">60000</td>
+              </tr>
+              <tr class="animals__row">
+                <td class="animals__cell">9</td>
+                <th class="animals__cell" scope="row">Австралийская ехидна</th>
+                <td class="animals__cell">Млекопитающие</td>
+                <td class="animals__cell">Плотоядное</td>
+                <td class="animals__cell">Леса и открытые территории</td>
+                <td class="animals__cell">50</td>
+                <td class="animals__cell">200000</td>
+              </tr>
+              <tr class="animals__row">
+                <td class="animals__cell">10</td>
+                <th class="animals__cell" scope="row">Капибара</th>
+                <td class="animals__cell">Млекопитающие</td>
+                <td class="animals__cell">Растительноядное</td>
+                <td class="animals__cell">Берега водоёмов</td>
+                <td class="animals__cell">15</td>
+                <td class="animals__cell">500000</td>
+              </tr>
+              <tr class="animals__row">
+                <td class="animals__cell">11</td>
+                <th class="animals__cell" scope="row">Обыкновенный вомбат</th>
+                <td class="animals__cell">Млекопитающие</td>
+                <td class="animals__cell">Растительноядное</td>
+                <td class="animals__cell">Леса и луга</td>
+                <td class="animals__cell">30</td>
+                <td class="animals__cell">150000</td>
+              </tr>
+              <tr class="animals__row">
+                <td class="animals__cell">12</td>
+                <th class="animals__cell" scope="row">Квокка</th>
+                <td class="animals__cell">Млекопитающие</td>
+                <td class="animals__cell">Растительноядное</td>
+                <td class="animals__cell">Кустарниковые заросли</td>
+                <td class="animals__cell">14</td>
+                <td class="animals__cell">12000</td>
+              </tr>
+              <tr class="animals__row">
+                <td class="animals__cell">13</td>
+                <th class="animals__cell" scope="row">Большой рыжий кенгуру</th>
+                <td class="animals__cell">Млекопитающие</td>
+                <td class="animals__cell">Растительноядное</td>
+                <td class="animals__cell">Засушливые равнины</td>
+                <td class="animals__cell">25</td>
+                <td class="animals__cell">1000000</td>
+              </tr>
+              <tr class="animals__row">
+                <td class="animals__cell">14</td>
+                <th class="animals__cell" scope="row">Гигантский муравьед</th>
+                <td class="animals__cell">Млекопитающие</td>
+                <td class="animals__cell">Плотоядное</td>
+                <td class="animals__cell">Саванны и леса</td>
+                <td class="animals__cell">31</td>
+                <td class="animals__cell">30000</td>
+              </tr>
+              <tr class="animals__row">
+                <td class="animals__cell">15</td>
+                <th class="animals__cell" scope="row">Девятипоясный броненосец</th>
+                <td class="animals__cell">Млекопитающие</td>
+                <td class="animals__cell">Всеядное</td>
+                <td class="animals__cell">Леса и открытые территории</td>
+                <td class="animals__cell">22</td>
+                <td class="animals__cell">750000</td>
+              </tr>
+              <tr class="animals__row">
+                <td class="animals__cell">16</td>
+                <th class="animals__cell" scope="row">Обыкновенный ленивец</th>
+                <td class="animals__cell">Млекопитающие</td>
+                <td class="animals__cell">Растительноядное</td>
+                <td class="animals__cell">Тропические леса</td>
+                <td class="animals__cell">30</td>
+                <td class="animals__cell">100000</td>
+              </tr>
+              <tr class="animals__row">
+                <td class="animals__cell">17</td>
+                <th class="animals__cell" scope="row">Кошачий лемур</th>
+                <td class="animals__cell">Млекопитающие</td>
+                <td class="animals__cell">Всеядное</td>
+                <td class="animals__cell">Сухие леса</td>
+                <td class="animals__cell">37</td>
+                <td class="animals__cell">5000</td>
+              </tr>
+              <tr class="animals__row">
+                <td class="animals__cell">18</td>
+                <th class="animals__cell" scope="row">Носач</th>
+                <td class="animals__cell">Млекопитающие</td>
+                <td class="animals__cell">Растительноядное</td>
+                <td class="animals__cell">Прибрежные леса</td>
+                <td class="animals__cell">25</td>
+                <td class="animals__cell">20000</td>
+              </tr>
+              <tr class="animals__row">
+                <td class="animals__cell">19</td>
+                <th class="animals__cell" scope="row">Императорский тамарин</th>
+                <td class="animals__cell">Млекопитающие</td>
+                <td class="animals__cell">Всеядное</td>
+                <td class="animals__cell">Тропические леса</td>
+                <td class="animals__cell">24</td>
+                <td class="animals__cell">25000</td>
+              </tr>
+              <tr class="animals__row">
+                <td class="animals__cell">20</td>
+                <th class="animals__cell" scope="row">Мандрил</th>
+                <td class="animals__cell">Млекопитающие</td>
+                <td class="animals__cell">Всеядное</td>
+                <td class="animals__cell">Тропические леса</td>
+                <td class="animals__cell">40</td>
+                <td class="animals__cell">45000</td>
+              </tr>
+              <tr class="animals__row">
+                <td class="animals__cell">21</td>
+                <th class="animals__cell" scope="row">Сурикат</th>
+                <td class="animals__cell">Млекопитающие</td>
+                <td class="animals__cell">Плотоядное</td>
+                <td class="animals__cell">Пустыни и полупустыни</td>
+                <td class="animals__cell">21</td>
+                <td class="animals__cell">300000</td>
+              </tr>
+              <tr class="animals__row">
+                <td class="animals__cell">22</td>
+                <th class="animals__cell" scope="row">Бинтуронг</th>
+                <td class="animals__cell">Млекопитающие</td>
+                <td class="animals__cell">Всеядное</td>
+                <td class="animals__cell">Тропические леса</td>
+                <td class="animals__cell">27</td>
+                <td class="animals__cell">35000</td>
+              </tr>
+              <tr class="animals__row">
+                <td class="animals__cell">23</td>
+                <th class="animals__cell" scope="row">Снежный барс</th>
+                <td class="animals__cell">Млекопитающие</td>
+                <td class="animals__cell">Плотоядное</td>
+                <td class="animals__cell">Горы</td>
+                <td class="animals__cell">21</td>
+                <td class="animals__cell">7000</td>
+              </tr>
+              <tr class="animals__row">
+                <td class="animals__cell">24</td>
+                <th class="animals__cell" scope="row">Манул</th>
+                <td class="animals__cell">Млекопитающие</td>
+                <td class="animals__cell">Плотоядное</td>
+                <td class="animals__cell">Степи и каменистые склоны</td>
+                <td class="animals__cell">16</td>
+                <td class="animals__cell">58000</td>
+              </tr>
+              <tr class="animals__row">
+                <td class="animals__cell">25</td>
+                <th class="animals__cell" scope="row">Каракал</th>
+                <td class="animals__cell">Млекопитающие</td>
+                <td class="animals__cell">Плотоядное</td>
+                <td class="animals__cell">Саванны и полупустыни</td>
+                <td class="animals__cell">20</td>
+                <td class="animals__cell">90000</td>
+              </tr>
+              <tr class="animals__row">
+                <td class="animals__cell">26</td>
+                <th class="animals__cell" scope="row">Сервал</th>
+                <td class="animals__cell">Млекопитающие</td>
+                <td class="animals__cell">Плотоядное</td>
+                <td class="animals__cell">Саванны</td>
+                <td class="animals__cell">22</td>
+                <td class="animals__cell">110000</td>
+              </tr>
+              <tr class="animals__row">
+                <td class="animals__cell">27</td>
+                <th class="animals__cell" scope="row">Гиеновидная собака</th>
+                <td class="animals__cell">Млекопитающие</td>
+                <td class="animals__cell">Плотоядное</td>
+                <td class="animals__cell">Саванны</td>
+                <td class="animals__cell">17</td>
+                <td class="animals__cell">6500</td>
+              </tr>
+              <tr class="animals__row">
+                <td class="animals__cell">28</td>
+                <th class="animals__cell" scope="row">Гривистый волк</th>
+                <td class="animals__cell">Млекопитающие</td>
+                <td class="animals__cell">Всеядное</td>
+                <td class="animals__cell">Луга и кустарниковые заросли</td>
+                <td class="animals__cell">17</td>
+                <td class="animals__cell">23000</td>
+              </tr>
+              <tr class="animals__row">
+                <td class="animals__cell">29</td>
+                <th class="animals__cell" scope="row">Тасманийский дьявол</th>
+                <td class="animals__cell">Млекопитающие</td>
+                <td class="animals__cell">Плотоядное</td>
+                <td class="animals__cell">Леса и кустарниковые заросли</td>
+                <td class="animals__cell">13</td>
+                <td class="animals__cell">25000</td>
+              </tr>
+              <tr class="animals__row">
+                <td class="animals__cell">30</td>
+                <th class="animals__cell" scope="row">Малайский тапир</th>
+                <td class="animals__cell">Млекопитающие</td>
+                <td class="animals__cell">Растительноядное</td>
+                <td class="animals__cell">Тропические леса</td>
+                <td class="animals__cell">37</td>
+                <td class="animals__cell">3000</td>
+              </tr>
+              <tr class="animals__row">
+                <td class="animals__cell">31</td>
+                <th class="animals__cell" scope="row">Сайгак</th>
+                <td class="animals__cell">Млекопитающие</td>
+                <td class="animals__cell">Растительноядное</td>
+                <td class="animals__cell">Степи и полупустыни</td>
+                <td class="animals__cell">12</td>
+                <td class="animals__cell">800000</td>
+              </tr>
+              <tr class="animals__row">
+                <td class="animals__cell">32</td>
+                <th class="animals__cell" scope="row">Овцебык</th>
+                <td class="animals__cell">Млекопитающие</td>
+                <td class="animals__cell">Растительноядное</td>
+                <td class="animals__cell">Тундра</td>
+                <td class="animals__cell">27</td>
+                <td class="animals__cell">140000</td>
+              </tr>
+              <tr class="animals__row">
+                <td class="animals__cell">33</td>
+                <th class="animals__cell" scope="row">Нарвал</th>
+                <td class="animals__cell">Млекопитающие</td>
+                <td class="animals__cell">Плотоядное</td>
+                <td class="animals__cell">Арктические моря</td>
+                <td class="animals__cell">50</td>
+                <td class="animals__cell">90000</td>
+              </tr>
+              <tr class="animals__row">
+                <td class="animals__cell">34</td>
+                <th class="animals__cell" scope="row">Белуха</th>
+                <td class="animals__cell">Млекопитающие</td>
+                <td class="animals__cell">Плотоядное</td>
+                <td class="animals__cell">Арктические моря</td>
+                <td class="animals__cell">40</td>
+                <td class="animals__cell">160000</td>
+              </tr>
+              <tr class="animals__row">
+                <td class="animals__cell">35</td>
+                <th class="animals__cell" scope="row">Калан</th>
+                <td class="animals__cell">Млекопитающие</td>
+                <td class="animals__cell">Плотоядное</td>
+                <td class="animals__cell">Прибрежные морские воды</td>
+                <td class="animals__cell">27</td>
+                <td class="animals__cell">130000</td>
+              </tr>
+              <tr class="animals__row">
+                <td class="animals__cell">36</td>
+                <th class="animals__cell" scope="row">Китоглав</th>
+                <td class="animals__cell">Птицы</td>
+                <td class="animals__cell">Плотоядное</td>
+                <td class="animals__cell">Пресноводные болота</td>
+                <td class="animals__cell">36</td>
+                <td class="animals__cell">6000</td>
+              </tr>
+              <tr class="animals__row">
+                <td class="animals__cell">37</td>
+                <th class="animals__cell" scope="row">Большой тукан</th>
+                <td class="animals__cell">Птицы</td>
+                <td class="animals__cell">Всеядное</td>
+                <td class="animals__cell">Леса и редколесья</td>
+                <td class="animals__cell">16</td>
+                <td class="animals__cell">200000</td>
+              </tr>
+              <tr class="animals__row">
+                <td class="animals__cell">38</td>
+                <th class="animals__cell" scope="row">Какапо</th>
+                <td class="animals__cell">Птицы</td>
+                <td class="animals__cell">Растительноядное</td>
+                <td class="animals__cell">Леса</td>
+                <td class="animals__cell">60</td>
+                <td class="animals__cell">250</td>
+              </tr>
+              <tr class="animals__row">
+                <td class="animals__cell">39</td>
+                <th class="animals__cell" scope="row">Птица-секретарь</th>
+                <td class="animals__cell">Птицы</td>
+                <td class="animals__cell">Плотоядное</td>
+                <td class="animals__cell">Саванны</td>
+                <td class="animals__cell">19</td>
+                <td class="animals__cell">45000</td>
+              </tr>
+              <tr class="animals__row">
+                <td class="animals__cell">40</td>
+                <th class="animals__cell" scope="row">Императорский пингвин</th>
+                <td class="animals__cell">Птицы</td>
+                <td class="animals__cell">Плотоядное</td>
+                <td class="animals__cell">Антарктические моря и льды</td>
+                <td class="animals__cell">34</td>
+                <td class="animals__cell">500000</td>
+              </tr>
+              <tr class="animals__row">
+                <td class="animals__cell">41</td>
+                <th class="animals__cell" scope="row">Шлемоносный казуар</th>
+                <td class="animals__cell">Птицы</td>
+                <td class="animals__cell">Всеядное</td>
+                <td class="animals__cell">Тропические леса</td>
+                <td class="animals__cell">30</td>
+                <td class="animals__cell">20000</td>
+              </tr>
+              <tr class="animals__row">
+                <td class="animals__cell">42</td>
+                <th class="animals__cell" scope="row">Обыкновенный павлин</th>
+                <td class="animals__cell">Птицы</td>
+                <td class="animals__cell">Всеядное</td>
+                <td class="animals__cell">Леса и кустарниковые заросли</td>
+                <td class="animals__cell">23</td>
+                <td class="animals__cell">700000</td>
+              </tr>
+              <tr class="animals__row">
+                <td class="animals__cell">43</td>
+                <th class="animals__cell" scope="row">Комодский варан</th>
+                <td class="animals__cell">Пресмыкающиеся</td>
+                <td class="animals__cell">Плотоядное</td>
+                <td class="animals__cell">Саванны и сухие леса</td>
+                <td class="animals__cell">62</td>
+                <td class="animals__cell">3500</td>
+              </tr>
+              <tr class="animals__row">
+                <td class="animals__cell">44</td>
+                <th class="animals__cell" scope="row">Зелёная игуана</th>
+                <td class="animals__cell">Пресмыкающиеся</td>
+                <td class="animals__cell">Растительноядное</td>
+                <td class="animals__cell">Тропические леса</td>
+                <td class="animals__cell">20</td>
+                <td class="animals__cell">900000</td>
+              </tr>
+              <tr class="animals__row">
+                <td class="animals__cell">45</td>
+                <th class="animals__cell" scope="row">Морская игуана</th>
+                <td class="animals__cell">Пресмыкающиеся</td>
+                <td class="animals__cell">Растительноядное</td>
+                <td class="animals__cell">Морские побережья</td>
+                <td class="animals__cell">6</td>
+                <td class="animals__cell">180000</td>
+              </tr>
+              <tr class="animals__row">
+                <td class="animals__cell">46</td>
+                <th class="animals__cell" scope="row">Молох</th>
+                <td class="animals__cell">Пресмыкающиеся</td>
+                <td class="animals__cell">Плотоядное</td>
+                <td class="animals__cell">Пустыни</td>
+                <td class="animals__cell">20</td>
+                <td class="animals__cell">100000</td>
+              </tr>
+              <tr class="animals__row">
+                <td class="animals__cell">47</td>
+                <th class="animals__cell" scope="row">Галапагосская слоновая черепаха</th>
+                <td class="animals__cell">Пресмыкающиеся</td>
+                <td class="animals__cell">Растительноядное</td>
+                <td class="animals__cell">Луга и кустарниковые заросли</td>
+                <td class="animals__cell">177</td>
+                <td class="animals__cell">25000</td>
+              </tr>
+              <tr class="animals__row">
+                <td class="animals__cell">48</td>
+                <th class="animals__cell" scope="row">Гавиал</th>
+                <td class="animals__cell">Пресмыкающиеся</td>
+                <td class="animals__cell">Плотоядное</td>
+                <td class="animals__cell">Реки</td>
+                <td class="animals__cell">59</td>
+                <td class="animals__cell">1500</td>
+              </tr>
+              <tr class="animals__row">
+                <td class="animals__cell">49</td>
+                <th class="animals__cell" scope="row">Японская исполинская саламандра</th>
+                <td class="animals__cell">Земноводные</td>
+                <td class="animals__cell">Плотоядное</td>
+                <td class="animals__cell">Горные реки</td>
+                <td class="animals__cell">55</td>
+                <td class="animals__cell">50000</td>
+              </tr>
+              <tr class="animals__row">
+                <td class="animals__cell">50</td>
+                <th class="animals__cell" scope="row">Суринамская пипа</th>
+                <td class="animals__cell">Земноводные</td>
+                <td class="animals__cell">Плотоядное</td>
+                <td class="animals__cell">Пресные водоёмы</td>
+                <td class="animals__cell">8</td>
+                <td class="animals__cell">250000</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+    <footer class="footer">
+      <p class="footer__text">2026 · Разработчик: Бессонова Д.К.</p>
+      <p class="footer__text">Группа: Б9124-09.03.04 (4пп)</p>
+    </footer>
+  </body>
 </html>

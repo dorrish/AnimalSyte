@@ -1,0 +1,41 @@
+.settings
+  details.settings__panel
+    summary.settings__title График
+    form.settings__form
+      fieldset.settings__group
+        legend Ось OX
+        +option('group', 'radio', 'axis_x', 'group', 'Группа животных', true)
+        +option('diet', 'radio', 'axis_x', 'diet', 'Тип питания')
+        +option('habitat', 'radio', 'axis_x', 'habitat', 'Среда обитания')
+      fieldset.settings__group
+        legend Ось OY
+        +option('count', 'checkbox', 'count', 'yes', 'Количество видов', true)
+        +option('maxlife', 'checkbox', 'lifespan_maximum', 'yes', 'Максимальная продолжительность жизни')
+        +option('minlife', 'checkbox', 'lifespan_minimum', 'yes', 'Минимальная продолжительность жизни')
+        +option('average', 'checkbox', 'lifespan_average', 'yes', 'Средняя продолжительность жизни')
+      +actions('graph', 'Построить')
+
+  details.settings__panel
+    summary.settings__title Фильтр
+    form.settings__form
+      label.settings__field Название
+        input.settings__input#animal(type="text" name="name" placeholder="Например, панда")
+      +choice('animalGroup', 'group', 'Группа', ['Земноводные', 'Млекопитающие', 'Пресмыкающиеся', 'Птицы'])
+      +choice('animalDiet', 'diet', 'Тип питания', ['Всеядное', 'Плотоядное', 'Растительноядное'])
+      label.settings__field Среда обитания
+        input.settings__input#place(type="text" name="habitat" placeholder="Например, леса")
+      +range('life', 'lifespan', 'Продолжительность жизни, лет', 1)
+      +range('number', 'population', 'Условная численность, особей', 0)
+      +actions('find', 'Найти')
+
+  details.settings__panel
+    summary.settings__title Сортировка
+    form.settings__form
+      each level, i in ['Первый', 'Второй', 'Третий']
+        label.settings__field #{level} уровень
+          select.settings__input(id='sort' + (i + 1) name='sort_' + (i + 1))
+            option(value="") Нет
+            each title, key in columns
+              option(value=key)= title
+        +option('down' + (i + 1), 'checkbox', 'descending_' + (i + 1), 'yes', 'По убыванию')
+      +actions('sort', 'Сортировать')
