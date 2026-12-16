@@ -6,156 +6,148 @@
     <title>Список необычных животных</title>
     <link rel="stylesheet" href="css/main.css">
   </head>
-  <body class="page">
-    <header class="header">
-      <nav class="menu" aria-label="Основная навигация"><a class="menu__link" href="Page1.html">Главная</a><a class="menu__link" href="Page1.html#animals">Животные</a><a class="menu__link" href="Page2.html">Красная панда</a><a class="menu__link menu__link--active" href="list.html" aria-current="page">Таблица</a>
-      </nav>
-      <div class="header__bar">
-        <h1 class="header__title">Список необычных животных</h1>
-      </div>
-    </header>
+  <body>
+    <nav class="catalog-menu" aria-label="Основная навигация">
+      <p><a class="catalog-menu__link" href="Page1.html">Необычные животные</a><br><a class="catalog-menu__link" href="list.html" aria-current="page"><b>Список необычных животных</b></a></p>
+    </nav>
+    <hr>
     <main>
       <div class="catalog">
         <div class="settings">
-          <details class="settings__panel">
-            <summary class="settings__title">График</summary>
-            <form class="settings__form">
-              <fieldset class="settings__group">
-                <legend>Ось OX</legend>
-                <label class="settings__option">
+          <details class="settings__panel" open>
+            <summary>График</summary>
+            <form>
+              <p><b>Значение по оси OX</b></p>
+              <p>
+                <label>
                   <input id="group" type="radio" name="axis_x" value="group" checked>Группа животных
-                </label>
-                <label class="settings__option">
+                </label><br>
+                <label>
                   <input id="diet" type="radio" name="axis_x" value="diet">Тип питания
-                </label>
-                <label class="settings__option">
+                </label><br>
+                <label>
                   <input id="habitat" type="radio" name="axis_x" value="habitat">Среда обитания
                 </label>
-              </fieldset>
-              <fieldset class="settings__group">
-                <legend>Ось OY</legend>
-                <label class="settings__option">
-                  <input id="count" type="checkbox" name="count" value="yes" checked>Количество видов
+              </p>
+              <p><b>Значение по оси OY</b></p>
+              <p>
+                <label>
+                  <input id="count" type="checkbox" name="count" value="yes" checked>Количество животных в таблице
                 </label>
-                <label class="settings__option">
+              </p>
+              <p>
+                <label>
                   <input id="maxlife" type="checkbox" name="lifespan_maximum" value="yes">Максимальная продолжительность жизни
-                </label>
-                <label class="settings__option">
+                </label><br>
+                <label>
                   <input id="minlife" type="checkbox" name="lifespan_minimum" value="yes">Минимальная продолжительность жизни
-                </label>
-                <label class="settings__option">
+                </label><br>
+                <label>
                   <input id="average" type="checkbox" name="lifespan_average" value="yes">Средняя продолжительность жизни
                 </label>
-              </fieldset>
-              <div class="settings__actions">
-                <input class="button button--inactive" type="button" id="graph" value="Построить" disabled>
-                <input class="button" type="reset" id="graphReset" value="Сбросить">
-              </div>
+              </p>
+              <input id="graph" type="button" value="Построить">
+            </form>
+            <p>Здесь будет график</p>
+          </details>
+          <details class="settings__panel" open>
+            <summary>Фильтр</summary>
+            <form>
+              <p>
+                <label>Название:
+                  <input id="animal" type="text" name="name">
+                </label>
+              </p>
+              <p>
+                <label>Группа:
+                  <select id="animalGroup" name="group">
+                    <option value="">Все</option>
+                    <option>Земноводные</option>
+                    <option>Млекопитающие</option>
+                    <option>Пресмыкающиеся</option>
+                    <option>Птицы</option>
+                  </select>
+                </label>
+              </p>
+              <p>
+                <label>Тип питания:
+                  <select id="animalDiet" name="diet">
+                    <option value="">Все</option>
+                    <option>Всеядное</option>
+                    <option>Плотоядное</option>
+                    <option>Растительноядное</option>
+                  </select>
+                </label>
+              </p>
+              <p>
+                <label for="place">Среда обитания:</label>
+                <input id="place" type="text" name="habitat">
+              </p>
+              <p>Продолжительность жизни: от
+                <input class="settings__number" type="number" id="life1" name="lifespan_min" min="1" aria-label="Продолжительность жизни: от"> до
+                <input class="settings__number" type="number" id="life2" name="lifespan_max" min="1" aria-label="Продолжительность жизни: до"> лет
+              </p>
+              <p>Условная численность: от
+                <input class="settings__number" type="number" id="number1" name="population_min" min="0" aria-label="Условная численность: от"> до
+                <input class="settings__number" type="number" id="number2" name="population_max" min="0" aria-label="Условная численность: до"> особей
+              </p>
+              <input type="button" id="find" value="Найти">
+              <input type="reset" id="findReset" value="Сбросить">
             </form>
           </details>
-          <details class="settings__panel">
-            <summary class="settings__title">Фильтр</summary>
-            <form class="settings__form">
-              <label class="settings__field">Название
-                <input class="settings__input" id="animal" type="text" name="name" placeholder="Например, панда">
-              </label>
-              <label class="settings__field">Группа
-                <select class="settings__input" id="animalGroup" name="group">
-                  <option value="">Все</option>
-                  <option>Земноводные</option>
-                  <option>Млекопитающие</option>
-                  <option>Пресмыкающиеся</option>
-                  <option>Птицы</option>
-                </select>
-              </label>
-              <label class="settings__field">Тип питания
-                <select class="settings__input" id="animalDiet" name="diet">
-                  <option value="">Все</option>
-                  <option>Всеядное</option>
-                  <option>Плотоядное</option>
-                  <option>Растительноядное</option>
-                </select>
-              </label>
-              <label class="settings__field">Среда обитания
-                <input class="settings__input" id="place" type="text" name="habitat" placeholder="Например, леса">
-              </label>
-              <fieldset class="settings__group">
-                <legend>Продолжительность жизни, лет</legend>
-                <div class="settings__range">
-                  <label class="settings__field">От
-                    <input class="settings__input" type="number" id="life1" name="lifespan_min" min="1">
-                  </label>
-                  <label class="settings__field">До
-                    <input class="settings__input" type="number" id="life2" name="lifespan_max" min="1">
-                  </label>
-                </div>
-              </fieldset>
-              <fieldset class="settings__group">
-                <legend>Условная численность, особей</legend>
-                <div class="settings__range">
-                  <label class="settings__field">От
-                    <input class="settings__input" type="number" id="number1" name="population_min" min="0">
-                  </label>
-                  <label class="settings__field">До
-                    <input class="settings__input" type="number" id="number2" name="population_max" min="0">
-                  </label>
-                </div>
-              </fieldset>
-              <div class="settings__actions">
-                <input class="button button--inactive" type="button" id="find" value="Найти" disabled>
-                <input class="button" type="reset" id="findReset" value="Сбросить">
-              </div>
-            </form>
-          </details>
-          <details class="settings__panel">
-            <summary class="settings__title">Сортировка</summary>
-            <form class="settings__form">
-              <label class="settings__field">Первый уровень
-                <select class="settings__input" id="sort1" name="sort_1">
-                  <option value="">Нет</option>
-                  <option value="name">Название</option>
-                  <option value="group">Группа</option>
-                  <option value="diet">Тип питания</option>
-                  <option value="habitat">Среда обитания</option>
-                  <option value="life">Продолжительность жизни, лет</option>
-                  <option value="population">Условная численность, особей</option>
-                </select>
-              </label>
-              <label class="settings__option">
-                <input id="down1" type="checkbox" name="descending_1" value="yes">По убыванию
-              </label>
-              <label class="settings__field">Второй уровень
-                <select class="settings__input" id="sort2" name="sort_2">
-                  <option value="">Нет</option>
-                  <option value="name">Название</option>
-                  <option value="group">Группа</option>
-                  <option value="diet">Тип питания</option>
-                  <option value="habitat">Среда обитания</option>
-                  <option value="life">Продолжительность жизни, лет</option>
-                  <option value="population">Условная численность, особей</option>
-                </select>
-              </label>
-              <label class="settings__option">
-                <input id="down2" type="checkbox" name="descending_2" value="yes">По убыванию
-              </label>
-              <label class="settings__field">Третий уровень
-                <select class="settings__input" id="sort3" name="sort_3">
-                  <option value="">Нет</option>
-                  <option value="name">Название</option>
-                  <option value="group">Группа</option>
-                  <option value="diet">Тип питания</option>
-                  <option value="habitat">Среда обитания</option>
-                  <option value="life">Продолжительность жизни, лет</option>
-                  <option value="population">Условная численность, особей</option>
-                </select>
-              </label>
-              <label class="settings__option">
-                <input id="down3" type="checkbox" name="descending_3" value="yes">По убыванию
-              </label>
-              <div class="settings__actions">
-                <input class="button button--inactive" type="button" id="sort" value="Сортировать" disabled>
-                <input class="button" type="reset" id="sortReset" value="Сбросить">
-              </div>
+          <details class="settings__panel" open>
+            <summary>Сортировка</summary>
+            <form>
+              <p>
+                <label>Первый уровень:
+                  <select id="sort1" name="sort_1">
+                    <option value="">Нет</option>
+                    <option value="name">Название</option>
+                    <option value="group">Группа</option>
+                    <option value="diet">Тип питания</option>
+                    <option value="habitat">Среда обитания</option>
+                    <option value="life">Продолжительность жизни</option>
+                    <option value="population">Условная численность</option>
+                  </select>
+                </label>
+                <label>По убыванию?
+                  <input type="checkbox" id="down1" name="descending_1" value="yes">
+                </label>
+              </p>
+              <p>
+                <label>Второй уровень:
+                  <select id="sort2" name="sort_2">
+                    <option value="">Нет</option>
+                    <option value="name">Название</option>
+                    <option value="group">Группа</option>
+                    <option value="diet">Тип питания</option>
+                    <option value="habitat">Среда обитания</option>
+                    <option value="life">Продолжительность жизни</option>
+                    <option value="population">Условная численность</option>
+                  </select>
+                </label>
+                <label>По убыванию?
+                  <input type="checkbox" id="down2" name="descending_2" value="yes">
+                </label>
+              </p>
+              <p>
+                <label>Третий уровень:
+                  <select id="sort3" name="sort_3">
+                    <option value="">Нет</option>
+                    <option value="name">Название</option>
+                    <option value="group">Группа</option>
+                    <option value="diet">Тип питания</option>
+                    <option value="habitat">Среда обитания</option>
+                    <option value="life">Продолжительность жизни</option>
+                    <option value="population">Условная численность</option>
+                  </select>
+                </label>
+                <label>По убыванию?
+                  <input type="checkbox" id="down3" name="descending_3" value="yes">
+                </label>
+              </p>
+              <input type="button" id="sort" value="Сортировать">
+              <input type="reset" id="sortReset" value="Сбросить">
             </form>
           </details>
         </div>
@@ -627,10 +619,7 @@
           </table>
         </div>
       </div>
+      <hr>
     </main>
-    <footer class="footer">
-      <p class="footer__text">2026 · Разработчик: Бессонова Д.К.</p>
-      <p class="footer__text">Группа: Б9124-09.03.04 (4пп)</p>
-    </footer>
   </body>
 </html>

@@ -4,16 +4,26 @@ block variables
   include ../components/controls.pug
   include ../data/animals.pug
   - const title = 'Список необычных животных'
-  - const current = 'list.html'
+  - bodyClass = null
   -
     const columns = {
       name: 'Название',
       group: 'Группа',
       diet: 'Тип питания',
       habitat: 'Среда обитания',
-      life: 'Продолжительность жизни, лет',
-      population: 'Условная численность, особей'
+      life: 'Продолжительность жизни',
+      population: 'Условная численность'
     }
+    const units = { life: 'лет', population: 'особей' }
+
+block header
+  nav.catalog-menu(aria-label="Основная навигация")
+    p
+      a.catalog-menu__link(href="Page1.html") Необычные животные
+      br
+      a.catalog-menu__link(href="list.html" aria-current="page")
+        b= title
+  hr
 
 block content
   .catalog
@@ -24,8 +34,8 @@ block content
         thead
           tr
             th.animals__heading(scope="col") №
-            each heading in columns
-              th.animals__heading(scope="col")= heading
+            each heading, key in columns
+              th.animals__heading(scope="col")= units[key] ? heading + ", " + units[key] : heading
         tbody
           - let number = 1
           each animal, name in animals
@@ -38,3 +48,6 @@ block content
               td.animals__cell= animal.life
               td.animals__cell= animal.population
             - number++
+  hr
+
+block footer

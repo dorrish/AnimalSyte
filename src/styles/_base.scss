@@ -131,9 +131,4 @@ $mobile: 760px;
   &:hover {
     background: #40754c;
   }
-
-  &--inactive, &--inactive:hover {
-    background: #637563;
-    cursor: default;
-  }
 }

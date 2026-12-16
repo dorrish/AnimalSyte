@@ -1,6 +1,7 @@
 doctype html
 include components/menu.pug
 
+- let bodyClass = 'page'
 block variables
 
 html(lang="ru")
@@ -9,16 +10,18 @@ html(lang="ru")
     meta(name="viewport" content="width=device-width, initial-scale=1")
     title= title
     link(rel="stylesheet" href="css/main.css")
-  body.page
-    header.header
-      +menu(current)
-      .header__bar
-        h1.header__title= title
-        block search
+  body(class=bodyClass)
+    block header
+      header.header
+        +menu(current)
+        .header__bar
+          h1.header__title= title
+          block search
 
     main
       block content
 
-    footer.footer
-      p.footer__text 2026 · Разработчик: Бессонова Д.К.
-      p.footer__text Группа: Б9124-09.03.04 (4пп)
+    block footer
+      footer.footer
+        p.footer__text 2026 · Разработчик: Бессонова Д.К.
+        p.footer__text Группа: Б9124-09.03.04 (4пп)
