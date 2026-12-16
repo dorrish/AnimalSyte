@@ -1,0 +1,20 @@
+mixin picture(card)
+  img.card__image(src='images/' + card.image alt=card.alt)
+
+mixin article(id, layout)
+  - const card = cards[id]
+  article.card.collection__item(id=id class=['collection__item--' + id, 'card--' + layout])
+    if layout === 'column' || layout === 'reverse'
+      +picture(card)
+    h2.card__title= card.title
+    .card__body
+      each paragraph in card.text
+        p.card__text= paragraph
+      if layout === 'top'
+        +picture(card)
+      if layout === 'row' || layout === 'reverse'
+        a.card__more.button(href=card.href) Подробнее »
+      else
+        a.card__more.link(href=card.href) Подробнее »
+    if layout === 'row'
+      +picture(card)

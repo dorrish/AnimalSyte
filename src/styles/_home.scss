@@ -1,0 +1,169 @@
+@use 'base' as b;
+
+.search {
+  display: flex;
+  gap: 8px;
+
+  &__field {
+    min-width: 0;
+    flex: 1;
+    padding: 6px 10px;
+    font-size: 16px;
+  }
+
+  &__button {
+    border: 0;
+    border-radius: 6px;
+    background: b.$paper;
+    color: b.$green;
+    padding: 6px 12px;
+    font: inherit;
+  }
+}
+
+.gallery {
+  @include b.center(85%);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 210px);
+  gap: 6px;
+
+  &__link {
+    overflow: hidden;
+
+    &--wide {
+      grid-column: span 2;
+    }
+  }
+
+  &__image {
+    @include b.photo(100%);
+
+    &--top {
+      height: auto;
+      margin-top: -8%;
+    }
+  }
+}
+
+.collection {
+  @include b.center(76%);
+  margin-top: b.$space;
+  display: grid;
+  gap: b.$space;
+  grid-template-columns: 1fr 1fr 2fr;
+  grid-template-areas:
+    "panda okapi mangar"
+    "panda okapi fenek"
+    "panda pangolin world"
+    "panda pangolin food";
+
+  &__item {
+    min-width: 0;
+  }
+
+  @each $name in panda, okapi, pangolin, mangar, fenek, world, food {
+    &__item--#{$name} {
+      grid-area: $name;
+    }
+  }
+}
+
+.card {
+  $gap: b.$space * 0.75;
+  gap: $gap;
+  padding: b.$space;
+  background: b.$light;
+  border-radius: 24px;
+
+  &__title {
+    @extend %heading;
+    text-align: center;
+  }
+
+  &__image {
+    @include b.photo(150px);
+    border-radius: 16px;
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: $gap;
+    flex: 1;
+  }
+
+  &__text {
+    margin: 0;
+  }
+
+  &__more {
+    margin-top: auto;
+    align-self: flex-start;
+  }
+
+  &--column, &--top {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &--top &__more, &--row &__more {
+    align-self: flex-end;
+  }
+
+  &--row, &--reverse {
+    display: grid;
+    grid-template-columns: 1fr 3fr 1.5fr;
+  }
+
+  &--reverse {
+    background: #eee8d9;
+    grid-template-columns: 1.5fr 1fr 3fr;
+  }
+
+  &--row &__title, &--reverse &__title {
+    font-size: 18px;
+    text-align: left;
+  }
+}
+
+@media (max-width: 1250px) {
+  .gallery, .collection {
+    width: 94%;
+  }
+}
+
+@media (max-width: 1024px) {
+  .collection {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "panda okapi"
+      "panda pangolin"
+      "mangar mangar"
+      "fenek fenek"
+      "world world"
+      "food food";
+  }
+}
+
+@media (max-width: b.$mobile) {
+  .gallery {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(4, 200px);
+
+    &__link--wide {
+      grid-column: auto;
+    }
+  }
+
+  .collection {
+    grid-template-columns: 1fr;
+    grid-template-areas: "panda" "okapi" "pangolin" "mangar" "fenek" "world" "food";
+  }
+
+  .card {
+    &--row, &--reverse {
+      grid-template-columns: 1fr;
+    }
+  }
+}

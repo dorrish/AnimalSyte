@@ -1,0 +1,34 @@
+extends ../template.pug
+
+block variables
+  include ../data/cards.pug
+  include ../components/cards.pug
+  - const title = 'Необычные животные'
+  - const current = 'Page1.html'
+  -
+    const gallery = {
+      panda: { image: 'panda2.jpg', href: 'Page2.html' },
+      okapi: { image: 'Okapi.jpg', href: '#okapi' },
+      pangolin: { image: 'Pangolin.jpg', href: '#pangolin' },
+      fenek: { image: 'Fenek.jpg', href: '#fenek' }
+    }
+
+block search
+  form.search(role="search")
+    input.search__field#search(type="search" placeholder="Поиск по сайту" aria-label="Поиск по сайту")
+    button.search__button(type="button" disabled) Найти
+
+block content
+  .gallery
+    each photo, id in gallery
+      a.gallery__link(href=photo.href class={'gallery__link--wide': id === 'panda' || id === 'fenek'})
+        img.gallery__image(src='images/' + photo.image alt=cards[id].title class={'gallery__image--top': id === 'okapi'})
+
+  .collection#animals
+    +article('panda', 'column')
+    +article('okapi', 'top')
+    +article('pangolin', 'column')
+    +article('mangar', 'row')
+    +article('fenek', 'row')
+    +article('world', 'reverse')
+    +article('food', 'reverse')
